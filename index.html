@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Rating UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>STAR RATING UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+  <section class="rating-section">
+    <h2>BASIC STAR RATING</h2>
+    <div class="rating-card basic-card">
+      <div class="stars basic-stars" role="radiogroup" aria-label="Basic star rating" data-rating="basic">
+        <button class="star" type="button" data-rate="1" aria-label="1 star" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="2" aria-label="2 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="3" aria-label="3 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="4" aria-label="4 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="5" aria-label="5 stars" aria-checked="false">☆</button>
+      </div>
+      <p class="rating-copy" id="basic-copy">Select Rating</p>
+    </div>
+  </section>
+
+  <section class="rating-section premium-section">
+    <h2>PREMIUM STAR RATING</h2>
+    <div class="rating-card premium-card">
+      <div class="stars premium-stars" role="radiogroup" aria-label="Premium star rating" data-rating="premium">
+        <button class="star" type="button" data-rate="1" aria-label="1 star" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="2" aria-label="2 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="3" aria-label="3 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="4" aria-label="4 stars" aria-checked="false">☆</button>
+        <button class="star" type="button" data-rate="5" aria-label="5 stars" aria-checked="false">☆</button>
+      </div>
+      <div class="badge" id="premium-badge" hidden><span class="emoji">⭐</span><span class="status">Poor</span></div>
+      <p class="rating-copy" id="premium-copy">Select Rating</p>
+    </div>
+  </section>
+
+  <section class="code-grid" aria-label="Source code visible in video">
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><b>HTML</b></div>
+      <pre><code>&lt;div class="rating-view"&gt;
+  &lt;div class="stars premium-stars"&gt;
+    &lt;i class="fa-solid fa-star active" data-rate="1"&gt;&lt;/i&gt;
+    &lt;i class="fa-regular fa-star" data-rate="2"&gt;&lt;/i&gt;
+    &lt;i class="fa-regular fa-star" data-rate="3"&gt;&lt;/i&gt;
+    &lt;i class="fa-regular fa-star" data-rate="4"&gt;&lt;/i&gt;
+    &lt;i class="fa-regular fa-star" data-rate="5"&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  &lt;div class="badge show"&gt;
+    &lt;span class="emoji"&gt;⭐&lt;/span&gt;
+    &lt;span class="status"&gt;Poor&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="premium-text"&gt;Tap a star&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><b>CSS</b></div>
+      <pre><code><em>.premium-stars i</em> {
+  font-size: 38px;
+  color: #e0d6ba;
+}
+
+<em>.premium-stars i.active</em> {
+  color: #FFC107;
+  text-shadow: 0 0 4px rgba(255,193,7,.6),
+    0 0 12px rgba(255,193,7,.35);
+  transform: translateY(-4px) scale(1.12);
+}
+
+<em>.badge</em> {
+  background: #FFF8E1;
+  color: #B77900;
+  border: 1px solid #FFE082;
+}</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><b>JS</b></div>
+      <pre><code>stars.forEach((star, i) =&gt; {
+  star.className = i &lt; count
+    ? "fa-solid fa-star active"
+    : "fa-regular fa-star";
+});</code></pre>
+    </div>
+    <div class="code-window">
+      <div class="window-head"><i></i><i></i><i></i><b>CSS</b></div>
+      <pre><code><em>.premium-stars</em> {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+<em>.premium-card</em> {
+  background: linear-gradient(135deg,#fff,#fffaf0);
+  border-radius: 14px;
+}
+
+<em>.badge</em> {
+  border-radius: 20px;
+  padding: 5px 12px;
+}</code></pre>
+    </div>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
